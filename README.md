@@ -48,6 +48,15 @@ npx skills add whoamihappyhacking/lazycat-skills
 
 安装后，支持 Agent Skills 的 AI 助手可发现已安装技能；仓库后续更新仍需重新安装/更新本地副本。试着对你的 AI 说：“**帮我把当前的 Docker 项目打包成懒猫的 lpk 应用**”，它就会自动触发对应技能并调用懒猫打包标准。
 
+### Claude Code Marketplace
+
+在终端注册此仓库并安装包含七个技能的插件。
+
+```bash
+claude plugin marketplace add whoamihappyhacking/lazycat-skills
+claude plugin install lazycat-skills@lazycat-skills
+```
+
 ## 📂 项目结构规范
 
 为了符合 Agent 渐进式加载（Progressive Disclosure）原则，本仓库采用标准结构：

@@ -6,6 +6,7 @@
 
 ### Added · 新增
 
+- 支持通过 Claude Code Marketplace 安装全部七个技能，并提供调用现有脚本的 Makefile 构建与检查入口。基于 [PR #1](https://github.com/whoamihappyhacking/lazycat-skills/pull/1) 的贡献。
 - 纳入 [PR #4](https://github.com/whoamihappyhacking/lazycat-skills/pull/4) 的官方规范校准、规范字段纠错与确定性 `.skill` 生成机制，保留原贡献提交。
 - 六个配置技能独立携带规范抓取工具与校准流程，记录来源和原文摘要；支持错误检测、站点兜底与明确的离线风险状态。
 - 仓库自动检查、隔离工具回归测试与 GitHub Actions，覆盖分发件同步、共享副本、引用、示例、敏感内容和 V2 配置边界。
