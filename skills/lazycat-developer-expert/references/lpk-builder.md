@@ -8,7 +8,11 @@
 
 ## 1. 需求与配置
 
-分析架构、端口/协议、镜像入口/UID、依赖、内部数据与用户文件、业务鉴权和最小权限。按需读取：
+分析架构、端口/协议、镜像入口/UID、依赖、内部数据与用户文件、业务鉴权和最小权限。
+
+为懒猫微服私有云同步项目镜像时，只选择 `linux/amd64`（`x86_64`）。执行步骤见 `references/store-publish.md`。
+
+超过 200 MB 的镜像只通过仓库分发。在 manifest 中引用目标微服可拉取的镜像，操作见 `references/build-spec.md`。
 
 | 文件/问题 | 参考 |
 | --- | --- |
@@ -17,7 +21,7 @@
 | lzc-build.yml / lzc-build.dev.yml | `references/build-spec.md` |
 | 静态资源导入/导出 | `references/resource-export.md` |
 | 权限、初始化、持久化、探针 | `references/troubleshooting.md` |
-| 发布与八项审核清单 | `references/store-publish.md` |
+| 镜像同步、发布与审核 | `references/store-publish.md` |
 
 V2 静态元数据、权限、import_resources 不放 manifest 顶层。dev 只保留差异；package_override 按顶层整体覆盖；image-only 可不带内容归档。buildscript 不得调用 project build。
 
@@ -25,7 +29,7 @@ V2 静态元数据、权限、import_resources 不放 manifest 顶层。dev 只�
 
 ```bash
 lzc-cli --version
-lzc-cli project build -o release.lpk
+lzc-cli project release -o release.lpk
 ```
 
 核查 Build config、tar 内 package.yml/manifest.yml、content 与 resource/镜像 lock。带 #@build/Go template 的文件按真实阶段渲染后严格检查，不接受重复键或把模板替换为任意值后就宣称应用可运行。
