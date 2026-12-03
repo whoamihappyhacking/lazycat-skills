@@ -6,6 +6,7 @@
 
 ### Added · 新增
 
+- 支持通过 Claude Code Marketplace 安装全部七个技能，并提供调用现有脚本的 Makefile 构建与检查入口。基于 [PR #1](https://github.com/whoamihappyhacking/lazycat-skills/pull/1) 的贡献。
 - 纳入 [PR #4](https://github.com/whoamihappyhacking/lazycat-skills/pull/4) 的官方规范校准、规范字段纠错与确定性 `.skill` 生成机制，保留原贡献提交。
 - 六个配置技能独立携带规范抓取工具与校准流程，记录来源和原文摘要；支持错误检测、站点兜底与明确的离线风险状态。
 - 仓库自动检查、隔离工具回归测试与 GitHub Actions，覆盖分发件同步、共享副本、引用、示例、敏感内容和 V2 配置边界。
@@ -14,6 +15,7 @@
 
 ### Changed · 变更
 
+- 懒猫微服私有云项目镜像同步显式选择 `linux/amd64`，单个镜像超过 200 MB 时通过目标微服可访问的仓库分发。
 - 通用规范按 2026-10-08 拉取的官方源仓库 `780d7206ce2298ee0a225e0221a993c4723d8e07` 核对，明确 V2 的 lzcos >=1.5.0 / CLI >=2.0.0 及各新能力门槛。
 - 更新 package/manifest/build/权限/持久化/上架摘要，补 run_as、entries、VT、FUSE、通知、资源配置、最小权限与八项审核。
 - 高级路由改为自动域名前缀机制；开发机代理使用明确的客户端网络路径。
@@ -23,6 +25,7 @@
 
 ### Fixed · 修复
 
+- 按 `lzc-cli 2.0.9` 的命令定义修正打包和发布指南中的 `project release` 示例。
 - 修复 PR 校准命令对 HTTP 错误/HTML 错误页误报成功、同技能引用断链及校准覆盖不足。
 - 修正 API Token 被消费后的应用访问解释、不同调用模式下设备 Header 的可用性、public_path 的业务安全边界。
 - 恢复官方免密注入参数依据，补参数持久化与三阶段成功后提交；区分 browser 与 request/response 的非 HTML 行为。

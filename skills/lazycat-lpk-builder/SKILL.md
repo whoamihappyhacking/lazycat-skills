@@ -1,6 +1,6 @@
 ---
 name: lazycat-lpk-builder
-description: 将源码、Docker 镜像或 docker-compose 移植为懒猫微服 LPK V2 应用；用于编写元数据与权限、运行清单、构建/开发态配置、资源导入导出及打包验证。
+description: 将源码、Docker 镜像或 docker-compose 移植为懒猫微服 LPK V2 应用，处理项目镜像同步、元数据与权限、运行清单、构建/开发态配置、资源导入导出及打包验证。
 ---
 
 # 懒猫微服 LPK V2 打包与移植
@@ -15,6 +15,10 @@ description: 将源码、Docker 镜像或 docker-compose 移植为懒猫微服 L
 
 梳理端口/协议、CPU 架构、镜像入口与 UID、内部数据/用户文件、依赖、业务鉴权和所需权限。不要将 Compose 原样当 manifest，不默认申请 root/privileged/全部权限。
 
+为懒猫微服私有云同步项目镜像时，只选择 `linux/amd64`（`x86_64`）。执行步骤见 `references/store-publish.md`。
+
+超过 200 MB 的镜像只通过仓库分发。在 manifest 中引用目标微服可拉取的镜像，操作见 `references/build-spec.md`。
+
 ## 2. 分开编写四种配置
 
 | 文件/需求 | 行动指令 |
@@ -25,7 +29,7 @@ description: 将源码、Docker 镜像或 docker-compose 移植为懒猫微服 L
 | lzc-build.dev.yml：开发差异 | 同上，不能复制整份 release 配置 |
 | 资源导出/导入 | 读取 `references/resource-export.md` |
 | 权限、初始化、探针、持久化故障 | 读取 `references/troubleshooting.md` |
-| 上架与审核 | 读取 `references/store-publish.md` |
+| 镜像同步、上架与审核 | 读取 `references/store-publish.md` |
 
 V2 manifest 不放 package/version/name/locales/permissions/import_resources 等静态字段。完整包的内容可选，image-only 不必伪造 contentdir；图标按官方 PNG/商店要求，不能臆造大小限制。
 
@@ -33,7 +37,7 @@ V2 manifest 不放 package/version/name/locales/permissions/import_resources 等
 
 ```bash
 lzc-cli --version
-lzc-cli project build -o release.lpk
+lzc-cli project release -o release.lpk
 ```
 
 检查实际使用的 Build config、最终 tar 包中的 package.yml/manifest.yml、必要资源与镜像 lock。`buildscript` **不得调用 project build**。带 #@build 或 Go template 的原始文件先按真实阶段预处理/渲染，再做严格 YAML 校验，不能忽略重复键或把模板错误当成合法文件。

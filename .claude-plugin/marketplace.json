@@ -1,0 +1,24 @@
+{
+  "name": "lazycat-skills",
+  "owner": {
+    "name": "whoamihappyhacking"
+  },
+  "plugins": [
+    {
+      "name": "lazycat-skills",
+      "description": "懒猫微服应用开发技能集合，涵盖打包、路由、部署、认证等场景",
+      "strict": false,
+      "source": "./",
+      "skills": [
+        "./skills/lazycat-advanced-routing",
+        "./skills/lazycat-aipod-developer",
+        "./skills/lazycat-android-webview-bridge",
+        "./skills/lazycat-auth-integration",
+        "./skills/lazycat-developer-expert",
+        "./skills/lazycat-dynamic-deploy",
+        "./skills/lazycat-lpk-builder"
+      ]
+    }
+  ],
+  "description": "懒猫微服 (LazyCat MicroServer) AI 技能包"
+}

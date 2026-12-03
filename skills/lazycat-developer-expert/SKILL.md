@@ -1,6 +1,6 @@
 ---
 name: lazycat-developer-expert
-description: 懒猫微服应用开发的总控入口，用于 LPK V2 打包、权限与持久化、HTTP/L4 路由、部署参数与 inject、OIDC/用户委托、静态资源导入导出和商店上架。
+description: 懒猫微服应用开发的总控入口，用于项目镜像同步、LPK V2 打包、权限与持久化、HTTP/L4 路由、部署参数与 inject、OIDC/用户委托、静态资源导入导出和商店上架。
 ---
 
 # 懒猫微服开发：按需加载总控
@@ -27,7 +27,7 @@ LPK V2 至少 **lzcos 1.5.0 + lzc-cli 2.0.0**。package.yml 管静态元数据/�
 | 代表用户访问自身/其他应用 | `references/app-interconnect.md` |
 | Skill/MCP 等静态资源发现/导入导出 | `references/resource-export.md` |
 | 权限、初始化、探针、持久化问题 | `references/troubleshooting.md` |
-| 商店提交与八项审核 | `references/store-publish.md` |
+| 镜像同步、商店提交与审核 | `references/store-publish.md` |
 
 ## 强制边界
 

@@ -7,7 +7,7 @@
 - lzc-build.yml：默认/release 配置。
 - lzc-build.dev.yml：只放开发态差异，不能复制整份正式配置。
 - project deploy、info/start/exec/cp/log/sync：优先 dev，不存在时默认配置。
-- project build：默认正式配置，可用 `-f` 指定；project release：正式配置。
+- project release：读取正式配置，可用 `-f` 指定构建文件。通过当前版本的 `lzc-cli project --help` 核对可用子命令。
 - 检查命令输出的 Build config，别误把正式实例当成 dev。
 
 ## 2. 常用字段
@@ -82,6 +82,12 @@ application:
 `ctx.dev.id` 由项目开发工作流配置；缺开发机标识或开发机未在线时，应给明确错误/诊断，不能宣称代理已工作。省略 via 的 localhost 指**当前容器网络**，仅服务确实在那里运行时才正确。网络权限及设备上下文也需核验。连通性探测/回退模板见[官方开发态 Cookbook](https://developer.lazycat.cloud/advanced-inject-request-dev-cookbook.html)。
 
 ## 4. 内嵌镜像
+
+本仓库要求单个镜像超过 **200 MB** 时只通过镜像仓库分发。按目标架构的最终镜像完整大小判断，包含可复用的上游层。已拉取或构建的镜像可用 `docker image inspect` 查看 `Size` 字段，超过 `200000000` 字节即适用。
+
+在 `lzc-manifest.yml` 的 `application.image` 或 `services.<服务名>.image` 中填写目标微服可拉取的仓库镜像地址。已有公网镜像按需参考 `references/store-publish.md` 同步。仅在本地的自建镜像先推送到可访问的仓库。从内嵌迁移时，替换对应的 `embed:<alias>` 引用，移除实际使用的构建配置中对应的 `images.<alias>` 条目，并核对包内的 `manifest.yml` 和 `images.lock`（若存在）。
+
+不超过 200 MB 的镜像可按下列方式配置内嵌。字段于 2026-12-03 核对，原文 SHA-256 为 `7a2ab47c85f7679e9c113e94e2c917a4e1a28c952f05c32995493f756505fbba`。[官方构建规范原文](https://gitee.com/lazycatcloud/lzc-developer-doc/raw/master/docs/spec/build.md)
 
 ```yaml
 # lzc-build.yml 片段；假定项目根有 Dockerfile
